@@ -14,6 +14,8 @@ dependencies = [
 [project.optional-dependencies]
 # The Jaxley emitter. The definition, validator and NMODL emitter need neither.
 jaxley = ["jax>=0.6", "jaxley>=0.14,<0.15"]
+# The reference engine the generated NMODL is checked against. No Windows wheels.
+neuron = ["neuron>=9; sys_platform != 'win32'"]
 
 [tool.hatch.build.targets.sdist]
 include = ["elektro_mechanisms"]
@@ -70,6 +72,7 @@ addopts = "--strict-markers --strict-config"
 [dependency-groups]
 dev = [
     "pytest>=8.3.5",
+    "pytest-cov>=6",
     "ruff==0.17.6",
     "basedpyright==1.40.2",
     "python-semantic-release>=9.21.0",
