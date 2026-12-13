@@ -1,0 +1,76 @@
+[project]
+name = "elektro-mechanisms"
+dynamic = ["version"]
+description = "declarative, differentiable membrane mechanisms: one definition, run by Jaxley and by NEURON through generated NMODL"
+authors = [{ name = "jhnnsrs", email = "jhnnsrs@gmail.com" }]
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+# The Jaxley emitter. The definition, validator and NMODL emitter need neither.
+jaxley = ["jax>=0.6", "jaxley>=0.14,<0.15"]
+
+[tool.hatch.build.targets.sdist]
+include = ["elektro_mechanisms"]
+
+[tool.hatch.build.targets.wheel]
+include = ["elektro_mechanisms"]
+
+[tool.semantic_release]
+# The version lives only in the git tag (hatch-vcs); CI tags without a bump commit.
+# 0.x until the user picks a major: the first feat is 0.1.0, a breaking change stays in 0.x.
+allow_zero_version = true
+major_on_zero = false
+build_command = """
+    python -m pip install 'uv>=0.7.12'
+    export SETUPTOOLS_SCM_PRETEND_VERSION="$NEW_VERSION"
+    uv build
+"""
+
+[tool.semantic_release.branches.main]
+match = "main"
+prerelease = false
+
+[tool.semantic_release.branches.next]
+match = "next"
+prerelease = true
+prerelease_token = "rc"
+
+[tool.semantic_release.branches.maintenance]
+match = '^\d+\.x$'
+prerelease = false
+
+[tool.semantic_release.changelog]
+exclude_commit_patterns = [
+    '^chore(?:\([^)]*\))?: ',
+    '^ci(?:\([^)]*\))?: ',
+    '^build(?:\([^)]*\))?: ',
+    '^style(?:\([^)]*\))?: ',
+    '^test(?:\([^)]*\))?: ',
+    '^Merge ',
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "ruff==0.17.6",
+    "basedpyright==1.40.2",
+    "python-semantic-release>=9.21.0",
+]

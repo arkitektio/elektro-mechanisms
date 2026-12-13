@@ -1,0 +1,10 @@
+# This repo's ruff settings: the arkitekt standard (ruff.shared.toml, synced
+# from arkitektio/.github) plus what is this repo's own. Add excludes for
+# vendored code and per-file ignores here; never edit ruff.shared.toml.
+extend = "ruff.shared.toml"
+target-version = "py311"
+
+[lint.per-file-ignores]
+# Expressions evaluate over floats, numpy arrays and jax tracers alike: Any is the honest type.
+"elektro_mechanisms/{expr,validate,hashing}.py" = ["ANN401"]
+"elektro_mechanisms/emit/jaxley.py" = ["ANN401"]

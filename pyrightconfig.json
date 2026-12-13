@@ -1,0 +1,59 @@
+// Stricter than the shared standard inside elektro_mechanisms/ (spelled out as an execution
+// environment so the Unknown* rules can stay off: jax and jaxley return Unknown). tests/ stays
+// on the shared `standard` mode.
+{
+  "extends": "./pyright.shared.json",
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "**/migrations",
+    "**/__pycache__",
+    "**/node_modules",
+    ".venv",
+    "build",
+    "dist"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "elektro_mechanisms",
+      "extraPaths": [
+        "."
+      ],
+      "strictListInference": true,
+      "strictSetInference": true,
+      "strictDictionaryInference": true,
+      "reportUnusedImport": "error",
+      "reportUnusedClass": "error",
+      "reportUnusedFunction": "error",
+      "reportUnusedVariable": "error",
+      "reportDuplicateImport": "error",
+      "reportWildcardImportFromLibrary": "error",
+      "reportUntypedFunctionDecorator": "error",
+      "reportUntypedClassDecorator": "error",
+      "reportUntypedBaseClass": "error",
+      "reportUntypedNamedTuple": "error",
+      "reportPrivateUsage": "error",
+      "reportTypeCommentUsage": "error",
+      "reportConstantRedefinition": "error",
+      "reportDeprecated": "error",
+      "reportInconsistentConstructor": "error",
+      "reportInvalidStringEscapeSequence": "error",
+      "reportUnknownLambdaType": "error",
+      "reportMissingParameterType": "error",
+      "reportMissingTypeArgument": "error",
+      "reportInvalidTypeVarUse": "error",
+      "reportUnnecessaryIsInstance": "error",
+      "reportUnnecessaryCast": "error",
+      "reportUnnecessaryComparison": "error",
+      "reportUnnecessaryContains": "error",
+      "reportAssertAlwaysTrue": "error",
+      "reportSelfClsParameterName": "error",
+      "reportInvalidStubStatement": "error",
+      "reportIncompleteStub": "error",
+      "reportUnsupportedDunderAll": "error",
+      "reportUnusedExpression": "error",
+      "reportMatchNotExhaustive": "error"
+    }
+  ]
+}
